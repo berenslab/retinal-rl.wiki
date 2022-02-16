@@ -1,8 +1,8 @@
 >[Home](https://github.com/berenslab/retinal-rl/wiki)
 
 >[Installation (TODO)]
->> General installation  
->> Setup via Docker (BerensLab internal)  
+>> General
+>> Docker (BerensLab internal)  
 
 >[Training (TODO)]
 

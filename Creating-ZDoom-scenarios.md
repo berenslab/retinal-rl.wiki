@@ -20,7 +20,7 @@ Resources:
 - [ViZDoom demo scenarios](https://github.com/mwydmuch/ViZDoom/tree/master/scenarios) (contain a lot of useful example scenarios)
 - [YouTube](https://www.youtube.com/) (there are a lot of tutorials, useful for example to get familiar with using wad editor guis)  
 
-# Slade 3
+# SLADE 3
 
 As already mentioned above Slade 3 is the recommended wad editor. Additionally, when creating custom environments, it can be useful to import and modify already existing scenarios, for example from [ViZDoom](https://github.com/mwydmuch/ViZDoom/tree/master/scenarios) or [retinal-rl](https://github.com/berenslab/retinal-rl/tree/main/scenarios), since this can avoid a lot of duplication work. This is especially recommended in cases of working with MNIST or CIFAR, since importing these datasets into .wad can be quite laborious (see later sections).
 

@@ -141,10 +141,10 @@ The next step is to rename our .png files to match the encoding convention that 
 
 Same as above, in the case of importing a dataset with a different number of entries per class, some changes would have to be implemented in scripts, mainly changing the `alphanum` and `num_uniq` parameters. Additionally if a dataset with number of classes different from 10 is imported, `SCRIPTS` should be modified accordingly (adding or deleting certain parameters and functions/function calls). Additionally other parameters such as the numbers of initially spawned stimuli of each class and the assignments of health contribution to particular classes can be changed.
 
-# Importing to SLADE
+## Importing to SLADE
 
 When all of the above is completed we are ready to import the `DECORATE` files and the dataset images to SLADE. Currently this is done by dragging and dropping, but it could potentially be improved by [using .zip files instead of .wad](https://zdoom.org/wiki/Using_ZIPs_as_WAD_replacement) (but one would need to check for compatibility with ViZDoom). Firstly the `DECORATE` files should be imported underneath the `MAPINFO` file within the `Entries` section of SLADE (see **Screenshot 1**). Unlike in **Screenshot 1** we would now have 10 `DECORATE` but that is alright as already mentioned before. The textures on the other hand need to be imported between `SS_START` and `SS_END` markers. After `SS_END` there should also be an `ENDMAP` marker.
 
-# Testing
+## Testing
 
 It's important to test if everything worked as intended. Here the debugging tips from the SCRIPTS section above can come in handy. Additionally it's worth checking if the texture offsets have been set correctly.

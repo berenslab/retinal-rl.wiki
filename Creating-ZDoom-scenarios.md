@@ -11,7 +11,7 @@ Tools:
 - [Slade 3](https://slade.mancubus.net/) (recommended wad editor with better scripting support and availability across platforms unlike for example [DoomBuilder](http://www.doombuilder.com/))
 - [ACC Compiler](https://zdoom.org/wiki/ACC) (needs to be set up within SLADE 3 to be able to compile customly written ACS language scripts (to spawn things for example))
 - [DoomCrap](http://baghead.drdteam.org/tools.xml) (used for batch image processing when importing large datasets, allows to modify doom-specific 'grAb' chunks in png files (it's an alternative to ['SetPNG'](https://zdoom.org/wiki/SetPNG) or ['grabPNG'](https://forum.zdoom.org/viewtopic.php?f=44&t=19876)))
-- [Custom scripts for image dataset compatibility]() (used to programmatically reformat datasets and write 'DECORATE.txt' files)
+- [Custom tools](https://github.com/berenslab/retinal-rl/tree/main/scenarios/tools) (used to programmatically reformat datasets and write 'DECORATE.txt' files)
 
 Resources:
 - [ZDoom wiki](https://zdoom.org/wiki/Main_Page) (main resource for anything related to modding, most useful for 'DECORATE.txt' and ACS script functionalities)
@@ -95,4 +95,56 @@ Most of the code is written in [Action Code Script (ACS)](https://zdoom.org/wiki
 Once modifications are made to `SCRIPTS`, it has to be compiled before the .wad file is run or exported for use within retinal-rl. This can be done by right-clicking on `SCRIPT`, navigating towards `Script` and clicking `Compile ACS`. An ACS compiler of course needs to be set up (see the 'Introduction' section above). The compiled version of `SCRIPTS` is then saved as `BEHAVIOR`.
 The usual development procedure was to write modifications to `SCRIPTS`, compile and then run the .wad file within SLADE (play button in the toolbar) and then go back to modifying `SCRIPTS`. Some useful tips for debugging include using `print()` which can display variables on the player's screen during the game (for example `reward` or `concat`). Additionally sometimes it can be useful to turn off constant damage from the floor to for example test the contributions of stimuli to the player's health (this can be done easily by temporarily removing `special=83;` in one of the last lines of `TEXTMAP`.
 
+# Importing datasets
+The pipeline to import datasets (tried and tested on MNIST and CIFAR) comprises the following steps:
+1) Downloading the database, reformatting to .png and reorganising the directory structure
+2) Setting 'grAb' chunks for graphic offsets within ZDoom
+3) Running `format_ds_slade.ipynb` to rename dataset entries and generate `DECORATE` files
+4) Modifying and re-compiling `SCRIPTS`
+5) Importing `DECORATE` file and renamed textures
+6) Testing
 
+## Preparing dataset
+Downloading and reformatting should be quite straightforward. The directory structure that the following tutorial assumes is to have a root folder which contains one subfolder per class within the dataset, each of these containing all entries under that class as .png files. The root folder should also contain `decorate_template.txt` which is used to programmatically generate a `DECORATE` file for each specific actor. `decorate_template.txt` is available in [scenarios/ds_tools](https://github.com/berenslab/retinal-rl/tree/main/scenarios/tools).   
+So for mnist the structure should look like this:  
+
+├── mnist_png                    
+│   ├── 0          
+│   ├── 1  
+│   ├── 2          
+│   ├── 3  
+│   ├── 4          
+│   ├── 5  
+│   ├── 6          
+│   ├── 7  
+│   ├── 8           
+│   ├── 9         
+│   └── decorate_template.txt        
+
+## Setting offsets
+When vanilla .png files are imported in ZDoom, their offsets are automatically set to 0:  
+<img width="478" alt="image" src="https://user-images.githubusercontent.com/53050061/154540475-3bdf91e6-8309-4c22-9ca6-b26cfe18cee7.png">  
+This means that when a thing is spawned, the texture will be displayed on the bottom right with respect to the location of that thing (it will appear as if it is within the ground and shifted right, x axis in image above denotes ground level). In order to correct for this we would want to set the offsets so that the texture is above ground and centred. Ideally we would want our stimuli to look like this:  
+<img width="482" alt="image" src="https://user-images.githubusercontent.com/53050061/154541438-742e5c4b-5cc0-4fbd-b12e-fde0fa1d660f.png">
+
+In the case of few stimuli this can be done manually within the SLADE gui (as in the screenshots above), however this becomes impossible for larger datasets. In this case we can use batch image processing tools, in our case from [DoomCrap](http://baghead.drdteam.org/tools.xml). The way such tools work is that they write custom [grAb](https://zdoom.org/wiki/GrAb) chunks to .png files, which specify the offsets (this is exactly what SLADE does on the back-end within the gui). The tool that comes with DoomCrap is essentialy a version of `grabPNG` software, with usage outlined [here](https://forum.zdoom.org/viewtopic.php?t=19876&). For our purposes, we would only need a single command:
+```
+grabpng -grab *x_offset* *y_offset* path/to/dataset/*.png
+```
+This will automatically write grAb chunks to all png files within our directory. The offsets should be chosen based on the dataset and are specified in pixels, so in the case of the images above for MNIST (28x28 pixels) we need an x offset of 14 to centre and y offset of 28 to bring the stimulus above the x axis. In some cases however it might be preferable to offset textures further up so that they appear in the centre of the agent's field of view when collecting them - this could improve visual learning.
+
+## Renaming and DECORATE
+
+The next step is to rename our .png files to match the encoding convention that we use to display random stimuli (see DECORATE and SCRIPTS sections above). We will simultaneously also write a `DECORATE` file for each of the stimulus classes. This can be done using `format_ds_slade.ipynb` which can be found under [retinal-rl/scenarios/tools](https://github.com/berenslab/retinal-rl/tree/main/scenarios/tools). The notebook has some comments that describe what it's doing, however certain things might need to be modified before running it. The most important parameter there is `num_uniq`, which determines how many unique identifiers will need to be generated. Currently it is set to 17 which is sufficient for MNIST and CIFAR (17^3 entries per class), but if datasets of different sizes are used this might have to be changed.
+
+## Modifying SCRIPTS
+
+Same as above, in the case of importing a dataset with a different number of entries per class, some changes would have to be implemented in scripts, mainly changing the `alphanum` and `num_uniq` parameters. Additionally if a dataset with number of classes different from 10 is imported, `SCRIPTS` should be modified accordingly (adding or deleting certain parameters and functions/function calls). Additionally other parameters such as the numbers of initially spawned stimuli of each class and the assignments of health contribution to particular classes can be changed.
+
+# Importing to SLADE
+
+When all of the above is completed we are ready to import the `DECORATE` files and the dataset images to SLADE. Currently this is done by dragging and dropping, but it could potentially be improved by [using .zip files instead of .wad](https://zdoom.org/wiki/Using_ZIPs_as_WAD_replacement) (but one would need to check for compatibility with ViZDoom). Firstly the `DECORATE` files should be imported underneath the `MAPINFO` file within the `Entries` section of SLADE (see **Screenshot 1**). Unlike in **Screenshot 1** we would now have 10 `DECORATE` but that is alright as already mentioned before. The textures on the other hand need to be imported between `SS_START` and `SS_END` markers. After `SS_END` there should also be an `ENDMAP` marker.
+
+# Testing
+
+It's important to test if everything worked as intended. Here the debugging tips from the SCRIPTS section above can come in handy. Additionally it's worth checking if the texture offsets have been set correctly.

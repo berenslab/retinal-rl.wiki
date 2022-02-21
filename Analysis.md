@@ -1,4 +1,4 @@
-# Using analyze.py
+# General notes
 
 The following paragraphs explain the functionalities of `analyze.py` and some useful examples of how to use it to run analysis on networks in practice.
 The functionality can mainly be divided into the following three categories:
@@ -27,28 +27,28 @@ Before going into the details of the analysis, this is the general Lindsey archi
 ![image](https://user-images.githubusercontent.com/53050061/154690969-0df3bc6e-926f-4a37-8cfa-3f84b3e47342.png)
 
 
-## RF mapping
+# RF mapping
 As mentioned in the paragraph above, this is always run by default. It plots the receptive fields of the convolutional layers (see figure above). It works very well, the only issues might be that the GPU runs out of memory when running a lot of processes in parallel (in this case the `btchsz` in `spike_triggered_average()`should be changed to a smaller number, but this of course affects the noisiness of the RFs).
 
-## Environment responses
+# Environment responses
 During behaviour responses on all levels of the network are analyzed. Simulating 1000 step experiences (mentioned above) is just the activation of the 'Pixels' layer (which is done by default). The rest of the analysis requires the following command line input: `--analyze_acts=environment`. By default the analysis will run for 1000 environment steps, unless a command line argument is input, for example `--analyze_max_num_frames=100000`. This will however only affect the visualizations of fc and rnn layers.  
 
-### Conv layers
+## Conv layers
 Currently the activations of the convolutional layers are visualized by plotting gifs of activations, which is computationally quite slow. Because of this, the limit on the number of steps is hard-coded to be limited to 1000 even if `analyze_max_num_frames` is set to be higher. The output of this script should look something like this, for each different conv layer:  
   
 ![act-conv2_20220212_173633](https://user-images.githubusercontent.com/53050061/154695530-911fd5a3-43ed-452b-a31b-088944370566.gif)  
   
-### FC layer
+## FC layer
 Dimensionality reduction is used for visualizing the activations of the fully connected layer (output of the encoder) during simulations. PCA is performed by an older script that scatters PC1 against PC2 of the FC activations color-coded by the value predicted by the critic. It also plots a scree plot for pixels and FC activations as well as FC PC1 in time, plotted together with some other variables such as value predicted by the critic, PC1 of pixels and health of the player. The time plot makes sense for shorter `analyze_max_num_frames`. Example output (notice for example that PC1 is predictive of positive health changes):  
 ![pca_wiki](https://user-images.githubusercontent.com/53050061/154991211-b9eb5708-18cb-4989-bdcb-8b7d618d7533.png)  
 
 Additionally the activations are also visualized using tSNE, which is recommended for longer `analyze_max_num_frames`, ideally 100k steps. If shorter ones are used, embedding just tend to cluster based on time (and of course in this case the value for adjacent states is also expected to be similar). This is plotted side by side with an embedding of RNN activations. Example of nice-looking output:
 ![lindsey110_tsne_env_better](https://user-images.githubusercontent.com/53050061/154992264-b1aa1569-17ed-44a8-a371-17b1572bb47d.png)
 
-### RNN layer
+## RNN layer
 See paragraph above. An additional issue with the RNN is that at the beginning of running `analyze.py` the activation of its hidden state is initialized. We thus crop the first 500 steps of the environment to avoid artefacts that arise due to this.
 
-## Dataset responses
+# Dataset responses
 This is a different line of analysis, where the network will be probed for responses to stimuli taken from a particular dataset. Currently these are only MNIST and CIFAR(10), since these are the ones that have corresponding .wad files. To run this analysis one should set: `--analyze_acts=dataset`, MNIST can be chosen by setting: `--analyze_ds_name=MNIST` (note: this parameter is set to `CIFAR` by default).  
 What this analysis does is it performs a forward pass of the whole dataset and then looks at activations using similar methods as described above. At this point only the actviation of the FC layer is implemented, but in principle the same analysis could easily be extended to different conv layers. Adapting it for the RNN would be difficult, since it requires a hidden state that would normally come from a previous time-step, and initialisation causes artefacts.  
 Since MNIST and CIFAR images are of different shape than the input to the agent during training, they are padded with an example background from the simulations:  

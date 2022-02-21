@@ -19,6 +19,8 @@ Resources:
 - [ViZDoom documentation](https://github.com/mwydmuch/ViZDoom/tree/master/doc)
 - [ViZDoom demo scenarios](https://github.com/mwydmuch/ViZDoom/tree/master/scenarios) (contain a lot of useful example scenarios)
 - [YouTube](https://www.youtube.com/) (there are a lot of tutorials, useful for example to get familiar with using wad editor guis)  
+<br />
+<br />  
 
 # SLADE 3
 
@@ -94,7 +96,9 @@ Besides the decorate file, `SCRIPTS` is where the most important things happen, 
 Most of the code is written in [Action Code Script (ACS)](https://zdoom.org/wiki/ACS), which is a custom language, but resembles C. This code is generally well documented within the `SCRIPTS` file in for example `mnist_gathering_01.wad`, so for more information on the functionality of different parameters or scripts this would be the best resource. The only thing worth specifically mentioning (as it refers to the 'DECORATE' section above) is the way in which a random state is assigned to an actor upon spawning. This is done within the spawn functions (for example `Spawna()`) where the `GetRandStr()` function is called to generate the unique three-letter string. This is then concatenated with the actor-specific character and the state is set using `SetActivator (a_tid);` and `SetActorState(0, concat);` where `t_id` is a unique identifier for the actor `a` and `concat` is the concatenated string.  
 Once modifications are made to `SCRIPTS`, it has to be compiled before the .wad file is run or exported for use within retinal-rl. This can be done by right-clicking on `SCRIPT`, navigating towards `Script` and clicking `Compile ACS`. An ACS compiler of course needs to be set up (see the 'Introduction' section above). The compiled version of `SCRIPTS` is then saved as `BEHAVIOR`.
 The usual development procedure was to write modifications to `SCRIPTS`, compile and then run the .wad file within SLADE (play button in the toolbar) and then go back to modifying `SCRIPTS`. Some useful tips for debugging include using `print()` which can display variables on the player's screen during the game (for example `reward` or `concat`). Additionally sometimes it can be useful to turn off constant damage from the floor to for example test the contributions of stimuli to the player's health (this can be done easily by temporarily removing `special=83;` in one of the last lines of `TEXTMAP`.
-
+<br />
+<br />
+<br />
 # Importing datasets
 The pipeline to import datasets (tried and tested on MNIST and CIFAR) comprises the following steps:
 1) Downloading the database, reformatting to .png and reorganising the directory structure
@@ -147,4 +151,11 @@ When all of the above is completed we are ready to import the `DECORATE` files a
 
 ## Testing
 
-It's important to test if everything worked as intended. Here the debugging tips from the SCRIPTS section above can come in handy. Additionally it's worth checking if the texture offsets have been set correctly.
+It's important to test if everything worked as intended. Here the debugging tips from the SCRIPTS section above can come in handy. Additionally it's worth checking if the texture offsets have been set correctly.  
+<br />
+<br /> 
+<br />
+
+# Running in retinal-rl
+
+Before running in retinal-rl two additional things are required. The first one is a config file accompanying the .wad. Here an important thing to note is that the filenames of the two should match and that the config file should point to the correct .wad file in the `doom_scenario_path` field. The last step is to move both files to the `retinal-rl\scenarios` folder, which then makes them accessible for training agents and running analyses.

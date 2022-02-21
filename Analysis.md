@@ -22,7 +22,7 @@ And a plot of receptive fields like this:
 
 For more than just simple analysis see the 'Environment responses' and 'Dataset responses' below.
 
-Before going into the details of the analysis, this is the general Lindsey architecture that the analysis is optimised for:  
+Before going into the details of the analysis, this is the general Lindsey architecture that the analysis is optimised for, so its useful to refer back to this image to know where the 'conv', 'FC' and 'RNN' are within the architecture:  
   
 ![image](https://user-images.githubusercontent.com/53050061/154690969-0df3bc6e-926f-4a37-8cfa-3f84b3e47342.png)
 

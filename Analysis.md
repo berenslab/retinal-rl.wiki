@@ -58,14 +58,15 @@ Since MNIST and CIFAR images are of different shape than the input to the agent 
 Giving the final stimulus:  
 ![doom_pad_frog](https://user-images.githubusercontent.com/53050061/154997540-061b6605-4a69-462a-b078-c141bc2fc255.png)  
 
+Running the script should give embeddings similar to the following:  
+![tsne_ds_20220218_164603](https://user-images.githubusercontent.com/53050061/154998764-f8db5cae-78bf-4d9a-b19b-9a45da09b8ea.png)  
 
 
-Additional notes (dataset responses):  
+Additional notes on dataset responses:  
 1) Color-coding represents the stimulus class sorted by its contribution to the agent's health. Note that this is currently hard-coded for the two specific assignments that are specified in the accompanying .wad files.  
 2) Responses to dataset images in such a way might not be the best strategy for probing responses, especially for negative stimuli, since (judging by behaviour) the agents rarely walk up close to a negative stimulus, so such images would appear rarely in the agent's actual observations.  
 3) Due to the specifics of padding, the current analysis is only compatible for 128x72 simulations. The images are rendered at their true resolution (28x28 or 32x32 for MNIST and CIFAR respectively).
 
-... work in progress ...  
   
   
   

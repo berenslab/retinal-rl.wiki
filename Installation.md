@@ -34,10 +34,17 @@ tensorboard --logdir=train_dir --bind_all &
 The `--bind_all` is used here because it works, however there might be a more elegant solution. Sadly using the default settings, or specifically choosing a port when passing this command did not work for me.  
 Once this is launched, we can open TensorBoard in the browser by accessing [http://localhost:6006/](http://localhost:6006/) (same as for Jupyter using [http://localhost:8888/](http://localhost:8888/)).  
 
-Besides the regular tracking of the training parameters, there are additional TensorBoard features integrated in the repo, for example the 'GRAPHS' section visualises the computational graphs of the models, for example:  
+Besides the regular tracking of the training parameters:  
+<br />
+![image](https://user-images.githubusercontent.com/53050061/155009575-0cb93af8-6668-4b58-876a-02356388defb.png)
+
+
+There are additional TensorBoard features integrated in the repo, for example the 'GRAPHS' section visualises the computational graphs of the models, for example:  
+<br />
 <img width="385" alt="Screenshot 2022-02-21 184313" src="https://user-images.githubusercontent.com/53050061/155004696-82fa4a92-9415-4a5a-a9d3-ae1c45af88e9.png">  
   
 Under the 'IMAGES' section the RF plots are also uploaded, so they can easily be compared between different models. For example here by searching `rf-conv3` we can show the RFs of layer 3 in arbitrarily chosen networks side by side:  
+<br />
 ![image](https://user-images.githubusercontent.com/53050061/155005092-934993b5-1a1b-45e7-a097-02f3182b877e.png)
 
 

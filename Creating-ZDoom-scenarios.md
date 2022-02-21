@@ -20,7 +20,6 @@ Resources:
 - [ViZDoom demo scenarios](https://github.com/mwydmuch/ViZDoom/tree/master/scenarios) (contain a lot of useful example scenarios)
 - [YouTube](https://www.youtube.com/) (there are a lot of tutorials, useful for example to get familiar with using wad editor guis)  
 <br />
-<br />  
 
 # SLADE 3
 
@@ -98,7 +97,6 @@ Once modifications are made to `SCRIPTS`, it has to be compiled before the .wad 
 The usual development procedure was to write modifications to `SCRIPTS`, compile and then run the .wad file within SLADE (play button in the toolbar) and then go back to modifying `SCRIPTS`. Some useful tips for debugging include using `print()` which can display variables on the player's screen during the game (for example `reward` or `concat`). Additionally sometimes it can be useful to turn off constant damage from the floor to for example test the contributions of stimuli to the player's health (this can be done easily by temporarily removing `special=83;` in one of the last lines of `TEXTMAP`.
 <br />
 <br />
-<br />
 # Importing datasets
 The pipeline to import datasets (tried and tested on MNIST and CIFAR) comprises the following steps:
 1) Downloading the database, reformatting to .png and reorganising the directory structure
@@ -152,8 +150,6 @@ When all of the above is completed we are ready to import the `DECORATE` files a
 ## Testing
 
 It's important to test if everything worked as intended. Here the debugging tips from the SCRIPTS section above can come in handy. Additionally it's worth checking if the texture offsets have been set correctly.  
-<br />
-<br /> 
 <br />
 
 # Running in retinal-rl

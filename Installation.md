@@ -18,12 +18,13 @@ We can use the `berenslab/retina-rl` image (note 'retina' without 'l' at the end
 ```
 GPU=0 python agpb-docker run -d --cpuset-cpus ##-## --jupyterport jjjj --jupyterpass some_password--tensorboardport tttt --shm-size=8G berenslab/retina-rl
 ```
-Which will run the custom script (see wiki). Here we can also choose which cpus to use (`##-##`, for example `0-30`), `jjjj` and `tttt` should be the same as those used when port-forwarding (see above). We also set a higher shared memory, since the default is not sufficient for training (`8GB` here is somewhat arbitrary, but it seems to work). The last part refers to the image.  
+Which will run the custom script (see wiki). Here we can also choose which cpus to use (`##-##`, for example `0-30`), `jjjj` and `tttt` should be the same as those used when port-forwarding (see above). We also set a higher shared memory, since the default is not sufficient for training (`8GB` here is somewhat arbitrary, but it seems to work). The last part refers to the image. Important: The current version of the image does not have `htop` and `git lfs` installed, so these can either be installed manually or added to a new version of the docker image (see wiki).  
 Running this command will build a container with a default name `gpuX-username`, but this can easily be changed using `docker rename`. To start the docker container run:
 ``
 docker exec -u username -ti name-of-your-container bash
 ``
-After running this command you can just `cd ~/retinal-rl`, `conda activate retinal-rl` and run training/analysis etc.
+After running this command you can just `cd ~/retinal-rl`, `conda activate retinal-rl` and run training/analysis etc.  
+
 
 ## Running TensorBoard
 This only needs to be done when the container is first built, or if it is reset. Additionally it's sufficient to only run it on a single node, since both access the same directory. To launch TensorBoard we run the following command (this should be done within the `retinal-rl` conda environment:

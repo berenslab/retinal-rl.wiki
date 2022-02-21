@@ -12,7 +12,7 @@ ssh username@172.25.250.112 -p 60222 -L 8888:172.29.0.xx:jjjj 6006:172.29.0.xx:t
 ```
 Where `xx` is a node specific IP (see wiki) and `jjjj` and `tttt` are arbitrary ports that we will use for Jupyter and TensorBoard once launching a container.
 
-## Building a docker container
+## Building a container
 
 We can use the `berenslab/retina-rl` image (note 'retina' without 'l' at the end). This ensures that we have all the correct dependencies installed. If on gpu25 or gpu10 this should be easy, if running this on other nodes, the `berenslab/retina-rl` image should be transferred there first (see wiki). Generally we can run the command:
 ```

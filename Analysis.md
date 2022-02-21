@@ -33,11 +33,17 @@ As mentioned in the paragraph above, this is always run by default. It plots the
 ## Environment responses
 During behaviour responses on all levels of the analysis are analyzed. Simulating 1000 step experiences (mentioned above) is just the activation of the 'Pixels' layer (which is done by default). The rest of the analysis requires the following command line input: `--analyze_acts='environment'`. By default the analysis will run for 1000 environment steps, unless a command line argument is input, for example `--analyze_max_num_frames=100000`. This will however only affect the visualizations of fc and rnn layers.  
 ### Conv layers
-Currently the convolutional layers are visualized by plotting gifs of activations, which is computationally quite slow. Because of this, the limit on the number of steps is hard-coded to be limited to 1000 even if `--analyze_max_num_frames` is set to be higher. The output of this script should look something like this, for each different conv layer:  
+Currently the activations of the convolutional layers are visualized by plotting gifs of activations, which is computationally quite slow. Because of this, the limit on the number of steps is hard-coded to be limited to 1000 even if `analyze_max_num_frames` is set to be higher. The output of this script should look something like this, for each different conv layer:  
   
-![act-conv2_20220212_173633](https://user-images.githubusercontent.com/53050061/154695530-911fd5a3-43ed-452b-a31b-088944370566.gif)
+![act-conv2_20220212_173633](https://user-images.githubusercontent.com/53050061/154695530-911fd5a3-43ed-452b-a31b-088944370566.gif)  
   
-  
+### FC layer
+Dimensionality reduction is used for visualizing the activations of the fully connected layer (output of the encoder) during simulations. PCA is performed by an older script that scatters PC1 against PC2 of the FC activations color-coded by the value predicted by the critic. It also plots a scree plot for pixels and FC activations as well as FC PC1 in time, plotted together with some other variables such as value predicted by the critic, PC1 of pixels and health of the player. The time plot makes sense for shorter `analyze_max_num_frames`. Example output (notice for example that PC1 is predictive of positive health changes):  
+![pca_wiki](https://user-images.githubusercontent.com/53050061/154991211-b9eb5708-18cb-4989-bdcb-8b7d618d7533.png)  
+
+Additionally the activations are also visualized using tSNE, which is recommended for longer `analyze_max_num_frames`, ideally 100k steps. If shorter ones are used, embedding just tend to cluster based on time (and of course in this case the value for adjacent states is also expected to be similar). This is plotted side by side with an embedding of RNN activations. Example of nice-looking output:
+![lindsey110_tsne_env_better](https://user-images.githubusercontent.com/53050061/154992264-b1aa1569-17ed-44a8-a371-17b1572bb47d.png)
+
   
 ... work in progress ...  
   

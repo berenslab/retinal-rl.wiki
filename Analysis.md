@@ -66,6 +66,7 @@ Additional notes on dataset responses:
 1) Color-coding represents the stimulus class sorted by its contribution to the agent's health. Note that this is currently hard-coded for the two specific assignments that are specified in the accompanying .wad files.  
 2) Responses to dataset images in such a way might not be the best strategy for probing responses, especially for negative stimuli, since (judging by behaviour) the agents rarely walk up close to a negative stimulus, so such images would appear rarely in the agent's actual observations.  
 3) Due to the specifics of padding, the current analysis is only compatible for 128x72 simulations. The images are rendered at their true resolution (28x28 or 32x32 for MNIST and CIFAR respectively).
+4) I also tried classification on these activations, however I did not have time to test the code enough to add it to the repo. Multiclass classification or binary (1 vs 1 or + vs -) could be interesting.
 
   
   

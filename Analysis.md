@@ -31,7 +31,8 @@ Before going into the details of the analysis, this is the general Lindsey archi
 As mentioned in the paragraph above, this is always run by default. It plots the receptive fields of the convolutional layers (see figure above). It works very well, the only issues might be that the GPU runs out of memory when running a lot of processes in parallel (in this case the `btchsz` in `spike_triggered_average()`should be changed to a smaller number, but this of course affects the noisiness of the RFs).
 
 ## Environment responses
-During behaviour responses on all levels of the analysis are analyzed. Simulating 1000 step experiences (mentioned above) is just the activation of the 'Pixels' layer (which is done by default). The rest of the analysis requires the following command line input: `--analyze_acts='environment'`. By default the analysis will run for 1000 environment steps, unless a command line argument is input, for example `--analyze_max_num_frames=100000`. This will however only affect the visualizations of fc and rnn layers.  
+During behaviour responses on all levels of the network are analyzed. Simulating 1000 step experiences (mentioned above) is just the activation of the 'Pixels' layer (which is done by default). The rest of the analysis requires the following command line input: `--analyze_acts=environment`. By default the analysis will run for 1000 environment steps, unless a command line argument is input, for example `--analyze_max_num_frames=100000`. This will however only affect the visualizations of fc and rnn layers.  
+
 ### Conv layers
 Currently the activations of the convolutional layers are visualized by plotting gifs of activations, which is computationally quite slow. Because of this, the limit on the number of steps is hard-coded to be limited to 1000 even if `analyze_max_num_frames` is set to be higher. The output of this script should look something like this, for each different conv layer:  
   
@@ -44,7 +45,26 @@ Dimensionality reduction is used for visualizing the activations of the fully co
 Additionally the activations are also visualized using tSNE, which is recommended for longer `analyze_max_num_frames`, ideally 100k steps. If shorter ones are used, embedding just tend to cluster based on time (and of course in this case the value for adjacent states is also expected to be similar). This is plotted side by side with an embedding of RNN activations. Example of nice-looking output:
 ![lindsey110_tsne_env_better](https://user-images.githubusercontent.com/53050061/154992264-b1aa1569-17ed-44a8-a371-17b1572bb47d.png)
 
-  
+### RNN layer
+See paragraph above. An additional issue with the RNN is that at the beginning of running `analyze.py` the activation of its hidden state is initialized. We thus crop the first 500 steps of the environment to avoid artefacts that arise due to this.
+
+## Dataset responses
+This is a different line of analysis, where the network will be probed for responses to stimuli taken from a particular dataset. Currently these are only MNIST and CIFAR(10), since these are the ones that have corresponding .wad files. To run this analysis one should set: `--analyze_acts=dataset`, MNIST can be chosen by setting: `--analyze_ds_name=MNIST` (note: this parameter is set to `CIFAR` by default).  
+What this analysis does is it performs a forward pass of the whole dataset and then looks at activations using similar methods as described above. At this point only the actviation of the FC layer is implemented, but in principle the same analysis could easily be extended to different conv layers. Adapting it for the RNN would be difficult, since it requires a hidden state that would normally come from a previous time-step, and initialisation causes artefacts.  
+Since MNIST and CIFAR images are of different shape than the input to the agent during training, they are padded with an example background from the simulations:  
+![doom_pad](https://user-images.githubusercontent.com/53050061/154997730-729addb1-1bf9-48a9-897b-347bd172893b.png)
+
+
+Giving the final stimulus:  
+![doom_pad_frog](https://user-images.githubusercontent.com/53050061/154997540-061b6605-4a69-462a-b078-c141bc2fc255.png)  
+
+
+
+Additional notes (dataset responses):  
+1) Color-coding represents the stimulus class sorted by its contribution to the agent's health. Note that this is currently hard-coded for the two specific assignments that are specified in the accompanying .wad files.  
+2) Responses to dataset images in such a way might not be the best strategy for probing responses, especially for negative stimuli, since (judging by behaviour) the agents rarely walk up close to a negative stimulus, so such images would appear rarely in the agent's actual observations.  
+3) Due to the specifics of padding, the current analysis is only compatible for 128x72 simulations. The images are rendered at their true resolution (28x28 or 32x32 for MNIST and CIFAR respectively).
+
 ... work in progress ...  
   
   

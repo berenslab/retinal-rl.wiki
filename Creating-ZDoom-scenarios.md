@@ -18,6 +18,7 @@ Resources:
 - [ZDoom forum](https://forum.zdoom.org/index.php) (includes a lot of useful posts from the modding community for implementing troubleshooting new functionalities)
 - [ViZDoom documentation](https://github.com/mwydmuch/ViZDoom/tree/master/doc)
 - [ViZDoom demo scenarios](https://github.com/mwydmuch/ViZDoom/tree/master/scenarios) (contain a lot of useful example scenarios)
+- [retinal-rl scenarios](https://github.com/berenslab/retinal-rl/tree/main/scenarios) (can be used for modified CIFAR and MNIST scenarios, also see the [README](https://github.com/berenslab/retinal-rl/blob/main/scenarios/README.md))
 - [YouTube](https://www.youtube.com/) (there are a lot of tutorials, useful for example to get familiar with using wad editor guis)  
 <br />
 

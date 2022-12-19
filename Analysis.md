@@ -69,7 +69,20 @@ Additional notes on dataset responses:
 4) I also tried classification on these activations, however I did not have time to test the code enough to add it to the repo. Multiclass classification or binary (1 vs 1 or + vs -) could be interesting.
 
   
-  
+# Attribution analysis
+
+# During behaviour
+--------- under construction -----------------
+
+![attribution_20221209_183521](https://user-images.githubusercontent.com/53050061/208449177-cdc8ac13-3699-484e-9351-72b044e89078.gif)
+
+Attribution for MNIST without distractions
+
+![attribution_20221212_190814](https://user-images.githubusercontent.com/53050061/208449195-3cbdbbf2-cbe5-46a0-9e0c-ca4de5c5030c.gif)
+
+Attribution for MNIST with distractions
+
+
   
 
 

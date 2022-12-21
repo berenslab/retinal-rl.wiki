@@ -82,7 +82,9 @@ Attribution for MNIST without distractions
 
 Attribution for MNIST with distractions
 
+![attribution_20221221_195429](https://user-images.githubusercontent.com/53050061/208993130-7a14c0b0-363b-4c16-9eef-e74a68bd6fd3.gif)
 
-  
+Attribution for MNIST with obstacles
+
 
 

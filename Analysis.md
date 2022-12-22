@@ -127,7 +127,7 @@ This is also done by [`rl_encoder_analyze_ds.ipynb`](https://github.com/berensla
 
 ![image](https://user-images.githubusercontent.com/53050061/209165460-83b974d2-b409-4456-92ca-d84c29a6aee6.png)
 
-Or a better visualisation is showing the probability of taking an action given a stimulus class. For example this is a visualisation for the stimulus being close up in front of the agent.
+Or a better visualisation is showing the probability of taking an action given a stimulus class. These are just the activations from above passed through a softmax non-linearity to get a distribution across actions. For example this is a visualisation for the probability of taking an action for the stimulus being close up in front of the agent.
 
 ![image](https://user-images.githubusercontent.com/53050061/209165424-3196e120-db15-41bd-a862-b79327ce2ed1.png)
 

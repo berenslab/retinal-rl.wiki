@@ -7,7 +7,7 @@
 > [Docker (internal)](https://github.com/berenslab/retinal-rl/wiki/Installation#docker-internal)  
 >> [Accessing nodes](https://github.com/berenslab/retinal-rl/wiki/Installation#accessing-nodes)  
 >> [Building a container](https://github.com/berenslab/retinal-rl/wiki/Installation#building-a-container)  
->> [Running TensorBoard](https://github.com/berenslab/retinal-rl/wiki/Installation#running-tensorboard)
+>> [Running TensorBoard](https://github.com/berenslab/retinal-rl/wiki/Installation#running-tensorboard)   
 >> [WandB](https://github.com/berenslab/retinal-rl/wiki/Installation#wandb)
 
 ## [Creating ZDoom scenarios](https://github.com/berenslab/retinal-rl/wiki/Creating-ZDoom-scenarios)
@@ -31,14 +31,14 @@
 > [Running in retinal-rl](https://github.com/berenslab/retinal-rl/wiki/Creating-ZDoom-scenarios#running-in-retinal-rl)  
 
 ## [Scenarios overview](https://github.com/berenslab/retinal-rl/wiki/Scenarios-overview)
-> [Complexity scenarios](https://github.com/berenslab/retinal-rl/wiki/Scenarios-overview#complexity-scenarios)
->> [Apple and Gabor gathering](https://github.com/berenslab/retinal-rl/wiki/Scenarios-overview#apple-and-gabor-gathering)
->> [MNIST gathering](https://github.com/berenslab/retinal-rl/wiki/Scenarios-overview#mnist-gathering)
->> [CIFAR gathering](https://github.com/berenslab/retinal-rl/wiki/Scenarios-overview#cifar-gathering)
+> [Complexity scenarios](https://github.com/berenslab/retinal-rl/wiki/Scenarios-overview#complexity-scenarios)   
+>> [Apple and Gabor gathering](https://github.com/berenslab/retinal-rl/wiki/Scenarios-overview#apple-and-gabor-gathering)   
+>> [MNIST gathering](https://github.com/berenslab/retinal-rl/wiki/Scenarios-overview#mnist-gathering)   
+>> [CIFAR gathering](https://github.com/berenslab/retinal-rl/wiki/Scenarios-overview#cifar-gathering)   
 
 > [Distractor scenarios](https://github.com/berenslab/retinal-rl/wiki/Scenarios-overview#distractor-scenarios)
->> [APPCIFAR gathering](https://github.com/berenslab/retinal-rl/wiki/Scenarios-overview#appcifar-gathering)
->> [APPMNIST gathering](https://github.com/berenslab/retinal-rl/wiki/Scenarios-overview#appmnist-gathering)
+>> [APPCIFAR gathering](https://github.com/berenslab/retinal-rl/wiki/Scenarios-overview#appcifar-gathering)   
+>> [APPMNIST gathering](https://github.com/berenslab/retinal-rl/wiki/Scenarios-overview#appmnist-gathering)   
 
 > [Obstacle scenarios](https://github.com/berenslab/retinal-rl/wiki/Scenarios-overview#obstacle-scenarios)
 
@@ -55,12 +55,12 @@
 > [Environment responses](https://github.com/berenslab/retinal-rl/wiki/Analysis#environment-responses)  
 >> [Conv layers](https://github.com/berenslab/retinal-rl/wiki/Analysis#conv-layers)  
 >> [FC layer](https://github.com/berenslab/retinal-rl/wiki/Analysis#fc-layer)  
->> [RNN layer](https://github.com/berenslab/retinal-rl/wiki/Analysis#rnn-layer)
->> [Attribution analysis (simulation)](https://github.com/berenslab/retinal-rl/wiki/Analysis#attribution-analysis-simulation)  
+>> [RNN layer](https://github.com/berenslab/retinal-rl/wiki/Analysis#rnn-layer)   
+>> [Attribution analysis (simulation)](https://github.com/berenslab/retinal-rl/wiki/Analysis#attribution-analysis-simulation)    
 
 > [Dataset responses](https://github.com/berenslab/retinal-rl/wiki/Analysis#dataset-responses)
->> [Visualisation of encoder output](https://github.com/berenslab/retinal-rl/wiki/Analysis#visualisation-of-encoder-output)
->> [Classification (decoding) analysis](https://github.com/berenslab/retinal-rl/wiki/Analysis#classification-decoding-analysis)
+>> [Visualisation of encoder output](https://github.com/berenslab/retinal-rl/wiki/Analysis#visualisation-of-encoder-output)   
+>> [Classification (decoding) analysis](https://github.com/berenslab/retinal-rl/wiki/Analysis#classification-decoding-analysis)   
 >> [Attribution analysis (dataset)](https://github.com/berenslab/retinal-rl/wiki/Analysis#attribution-analysis-dataset)   
 >> [Action analysis](https://github.com/berenslab/retinal-rl/wiki/Analysis#action-analysis)
 

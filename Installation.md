@@ -47,6 +47,11 @@ Under the 'IMAGES' section the RF plots are also uploaded, so they can easily be
 <br />
 ![image](https://user-images.githubusercontent.com/53050061/155005092-934993b5-1a1b-45e7-a097-02f3182b877e.png)
 
+## WandB
+
+While I was doing my masters (summer 2022) sample-factory added support for WandB, so we switched to that for some of the tracking and analysis in the second part of the project. The only slightly annoying thing is you need an account, and there are some bugs with plotting that we couldn't really fix, so we were still relying on TensorBoard for some stuff. But in general WandB is nice, I would say especially for handling media, like plots, gifs etc. I was mostly using it to create 'reports', which are a very simple way to organize and share plots/gifs with others. For example report click [here](https://wandb.ai/juremaj/sample_factory/reports/Complicated-network-trained-on-all-4-tasks--VmlldzoyOTg2OTQ2).
+
+For more information on setting up etc. refer to sample-factory documentation. 
 
 
 

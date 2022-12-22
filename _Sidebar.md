@@ -61,7 +61,7 @@
 > [Dataset responses](https://github.com/berenslab/retinal-rl/wiki/Analysis#dataset-responses)
 >> [Visualisation of encoder output](https://github.com/berenslab/retinal-rl/wiki/Analysis#visualisation-of-encoder-output)
 >> [Classification (decoding) analysis](https://github.com/berenslab/retinal-rl/wiki/Analysis#classification-decoding-analysis)
->> [Attribution analysis (dataset)](https://github.com/berenslab/retinal-rl/wiki/Analysis#attribution-analysis-dataset)
+>> [Attribution analysis (dataset)](https://github.com/berenslab/retinal-rl/wiki/Analysis#attribution-analysis-dataset)   
 >> [Action analysis](https://github.com/berenslab/retinal-rl/wiki/Analysis#action-analysis)
 
 

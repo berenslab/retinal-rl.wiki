@@ -103,7 +103,10 @@ Additional notes on dataset responses:
 
   
 ## Attribution analysis
-This is implemented both for the networks trained on classification ([class_encoder_analyze.ipynb](https://github.com/berenslab/retinal-rl/blob/main/class_encoder_analyze.ipynb)) and RL ([class_encoder_train.ipynb](https://github.com/berenslab/retinal-rl/blob/main/class_encoder_train.ipynb))
+This is implemented both for the networks trained on classification ([class_encoder_analyze.ipynb](https://github.com/berenslab/retinal-rl/blob/main/class_encoder_analyze.ipynb)) and RL ([rl_encoder_analyze_ds.ipynb](https://github.com/berenslab/retinal-rl/blob/main/rl_encoder_analyze_ds.ipynb)). Both of these scripts for now plot attribution of an output neuron wrt the input image (changes in which pixels of the image will cause the biggest change in the activation of an output neuron). For the classification the output neurons represent each class and in the actor-critic they represent either the scalar value (if critic) or the probability of action(s) (6 neurons). Example output of this plot for actor neuron index 5 (walking backward) should look like this: 
+![image](https://user-images.githubusercontent.com/53050061/209161022-a4c10c7e-e170-4b51-b0ae-e70f4bc2e5e3.png)
+
+
 
 
 # During behaviour

@@ -57,6 +57,20 @@ See paragraph above. An additional issue with the RNN is that at the beginning o
 The script also outputs the same analysis/visualisation of activations as above sorted by tSNE. Here the data usually looks more symmetric across half neurons, for example: 
 ![image](https://user-images.githubusercontent.com/53050061/209156200-381c531f-3edb-4885-95f4-f35cf97e7446.png)
 
+## Attribution
+Attribution during behaviour is implemented in the [`rl_encoder_analyze_sim.ipynb`](https://github.com/berenslab/retinal-rl/blob/main/rl_encoder_analyze_sim.ipynb) notebook. For now plot attribution of an output neuron wrt the input image (changes in which pixels of the image will cause the biggest change in the activation of an output neuron). This is computed using guided backprop (same goes for attribution on dataset entries, see below). Here the output neurons represent either the scalar value (if critic) or the probability of action(s) (6 neurons). The notebook outputs some example FOVs with attribution, looking like this (example for neuron index 5 (walking backward)):
+
+![image](https://user-images.githubusercontent.com/53050061/209163393-8cf9add4-f154-4bf3-8cba-54c9fb5d9bf4.png)
+![image](https://user-images.githubusercontent.com/53050061/209163463-c72bec85-490e-4a3a-b91f-baa1cbca1c14.png)
+![image](https://user-images.githubusercontent.com/53050061/209163569-8908c697-89f2-4978-9120-dc1d8f9ca7b3.png)
+Note: Here the color scaling is independent on each frame.
+
+It also generates a `.gif` of attribution during episodes of experience, for example (also for neuron index 5 (walking backward)): 
+
+![attribution_20221221_195429](https://user-images.githubusercontent.com/53050061/208993130-7a14c0b0-363b-4c16-9eef-e74a68bd6fd3.gif)
+Note: Here the color scaling is fixed to the max/min across the whole movie.
+
+We could construct such a `.gif` for each one of the actions, as well as for the value predicted by the critic.
 
 # Dataset responses
 This analysis is performed by adding `cfg.analyze_acts == 'dataset'` to the call of `analyze.py`.
@@ -68,12 +82,15 @@ What this analysis does is it performs a forward pass of the whole dataset and t
 Since MNIST and CIFAR images are of different shape than the input to the agent during training, they are padded with an example background from the simulations:  
 ![doom_pad](https://user-images.githubusercontent.com/53050061/154997730-729addb1-1bf9-48a9-897b-347bd172893b.png)
 
-
 Giving the final stimulus:  
 ![doom_pad_frog](https://user-images.githubusercontent.com/53050061/154997540-061b6605-4a69-462a-b078-c141bc2fc255.png)  
 
 Running the script should give embeddings similar to the following:  
 ![tsne_ds_20220218_164603](https://user-images.githubusercontent.com/53050061/154998764-f8db5cae-78bf-4d9a-b19b-9a45da09b8ea.png)  
+
+Additional notes on dataset responses:  
+1) Color-coding represents the stimulus class sorted by its contribution to the agent's health. Note that this is currently hard-coded for the two specific assignments that are specified in the accompanying .wad files.  
+2) Responses to dataset images in such a way might not be the best strategy for probing responses, especially for negative stimuli, since (judging by behaviour) the agents rarely walk up close to a negative stimulus, so such images would appear rarely in the agent's actual observations.  
 
 ## Classification (decoding) analysis
 
@@ -97,32 +114,19 @@ permuted bin classification scores:
 ```
 It would be interesting to look into this a bit further and more systematically, for now I can only say that (obviously) the accuracy increases during training of the RL agent and that in the 'distractors' task, the network where MNIST are distractors performs much worse than the one where apples are the distractors (which also makes sense). I think there is still a lot that can be done along those lines though.
 
-Additional notes on dataset responses:  
-1) Color-coding represents the stimulus class sorted by its contribution to the agent's health. Note that this is currently hard-coded for the two specific assignments that are specified in the accompanying .wad files.  
-2) Responses to dataset images in such a way might not be the best strategy for probing responses, especially for negative stimuli, since (judging by behaviour) the agents rarely walk up close to a negative stimulus, so such images would appear rarely in the agent's actual observations.  
-
   
 ## Attribution analysis
-This is implemented both for the networks trained on classification ([class_encoder_analyze.ipynb](https://github.com/berenslab/retinal-rl/blob/main/class_encoder_analyze.ipynb)) and RL ([rl_encoder_analyze_ds.ipynb](https://github.com/berenslab/retinal-rl/blob/main/rl_encoder_analyze_ds.ipynb)). Both of these scripts for now plot attribution of an output neuron wrt the input image (changes in which pixels of the image will cause the biggest change in the activation of an output neuron). For the classification the output neurons represent each class and in the actor-critic they represent either the scalar value (if critic) or the probability of action(s) (6 neurons). Example output of this plot for actor neuron index 5 (walking backward) should look like this: 
+This is implemented both for the networks trained on classification ([`class_encoder_analyze.ipynb`](https://github.com/berenslab/retinal-rl/blob/main/class_encoder_analyze.ipynb)) and RL ([`rl_encoder_analyze_ds.ipynb`](https://github.com/berenslab/retinal-rl/blob/main/rl_encoder_analyze_ds.ipynb)). Both of these scripts for now plot attribution of an output neuron wrt the input image (changes in which pixels of the image will cause the biggest change in the activation of an output neuron). For the classification the output neurons represent each class and in the actor-critic they represent either the scalar value (if critic) or the probability of action(s) (6 neurons). Example output of this plot for actor neuron index 5 (walking backward) should look like this: 
 ![image](https://user-images.githubusercontent.com/53050061/209161022-a4c10c7e-e170-4b51-b0ae-e70f4bc2e5e3.png)
 
+## Action analysis
+This is also done by [`rl_encoder_analyze_ds.ipynb`](https://github.com/berenslab/retinal-rl/blob/main/rl_encoder_analyze_ds.ipynb). Essentially its just a forward pass of the whole dataset and then visualising the last layer. This is either done before passing through softmax non-linearity for making PCA embedding visualisations looking like this for example:
 
+![image](https://user-images.githubusercontent.com/53050061/209165460-83b974d2-b409-4456-92ca-d84c29a6aee6.png)
 
+Or a better visualisation is showing the probability of taking an action given a stimulus class. For example this is a visualisation for the stimulus being close up in front of the agent.
 
-# During behaviour
---------- under construction -----------------
+![image](https://user-images.githubusercontent.com/53050061/209165424-3196e120-db15-41bd-a862-b79327ce2ed1.png)
 
-![attribution_20221209_183521](https://user-images.githubusercontent.com/53050061/208449177-cdc8ac13-3699-484e-9351-72b044e89078.gif)
-
-Attribution for MNIST without distractions
-
-![attribution_20221212_190814](https://user-images.githubusercontent.com/53050061/208449195-3cbdbbf2-cbe5-46a0-9e0c-ca4de5c5030c.gif)
-
-Attribution for MNIST with distractions
-
-![attribution_20221221_195429](https://user-images.githubusercontent.com/53050061/208993130-7a14c0b0-363b-4c16-9eef-e74a68bd6fd3.gif)
-
-Attribution for MNIST with obstacles
-
-
+We can see that for positive stimuli the agent will walk forward and for negative backward. The notebook also allows the user to change the positioning and the scaling of the stimulus within the FOV.
 

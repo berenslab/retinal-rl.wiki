@@ -57,7 +57,7 @@ See paragraph above. An additional issue with the RNN is that at the beginning o
 The script also outputs the same analysis/visualisation of activations as above sorted by tSNE. Here the data usually looks more symmetric across half neurons, for example: 
 ![image](https://user-images.githubusercontent.com/53050061/209156200-381c531f-3edb-4885-95f4-f35cf97e7446.png)
 
-## Attribution
+## Attribution analysis (simulation)
 Attribution during behaviour is implemented in the [`rl_encoder_analyze_sim.ipynb`](https://github.com/berenslab/retinal-rl/blob/main/rl_encoder_analyze_sim.ipynb) notebook. For now plot attribution of an output neuron wrt the input image (changes in which pixels of the image will cause the biggest change in the activation of an output neuron). This is computed using guided backprop (same goes for attribution on dataset entries, see below). Here the output neurons represent either the scalar value (if critic) or the probability of action(s) (6 neurons). The notebook outputs some example FOVs with attribution, looking like this (example for neuron index 5 (walking backward)):
 
 ![image](https://user-images.githubusercontent.com/53050061/209163393-8cf9add4-f154-4bf3-8cba-54c9fb5d9bf4.png)
@@ -118,7 +118,7 @@ permuted bin classification scores:
 It would be interesting to look into this a bit further and more systematically, for now I can only say that (obviously) the accuracy increases during training of the RL agent and that in the 'distractors' task, the network where MNIST are distractors performs much worse than the one where apples are the distractors (which also makes sense). I think there is still a lot that can be done along those lines though.
 
   
-## Attribution analysis
+## Attribution analysis (dataset)
 This is implemented both for the networks trained on classification ([`class_encoder_analyze.ipynb`](https://github.com/berenslab/retinal-rl/blob/main/class_encoder_analyze.ipynb)) and RL ([`rl_encoder_analyze_ds.ipynb`](https://github.com/berenslab/retinal-rl/blob/main/rl_encoder_analyze_ds.ipynb)). Both of these scripts for now plot attribution of an output neuron wrt the input image (changes in which pixels of the image will cause the biggest change in the activation of an output neuron). For the classification the output neurons represent each class and in the actor-critic they represent either the scalar value (if critic) or the probability of action(s) (6 neurons). Example output of this plot for actor neuron index 5 (walking backward) should look like this: 
 ![image](https://user-images.githubusercontent.com/53050061/209161022-a4c10c7e-e170-4b51-b0ae-e70f4bc2e5e3.png)
 

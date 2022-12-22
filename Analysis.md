@@ -45,10 +45,24 @@ Dimensionality reduction is used for visualizing the activations of the fully co
 Additionally the activations are also visualized using tSNE, which is recommended for longer `analyze_max_num_frames`, ideally 100k steps. If shorter ones are used, embedding just tend to cluster based on time (and of course in this case the value for adjacent states is also expected to be similar). This is plotted side by side with an embedding of RNN activations. Example of nice-looking output:
 ![lindsey110_tsne_env_better](https://user-images.githubusercontent.com/53050061/154992264-b1aa1569-17ed-44a8-a371-17b1572bb47d.png)
 
+Another visualisation I added recently is plotting the activation of all neurons over time as a 'raster plot' sorted by their 1-D tSNE embedding. This is just nice to visualise some patterns in the raw activations. I also added the times at which the agent pics up a stimulus (dashed grey lines). For example in trained networks we can see that the output of the encoder is usually silent/the activity is sparse. Neurons mostly become active only before picking up a stimulus. Example visualisation: 
+![image](https://user-images.githubusercontent.com/53050061/209155735-0e7b7fe9-b076-4b0f-9f72-58a3d421473d.png)
+
+This same analysis can also be done for RNN (see below) and flattened conv layers (not shown), but FC seems most informative, conv is probably more similar to pixels, especially earlier layers.
+
+
 ## RNN layer
 See paragraph above. An additional issue with the RNN is that at the beginning of running `analyze.py` the activation of its hidden state is initialized. We thus crop the first 500 steps of the environment to avoid artefacts that arise due to this.
 
+The script also outputs the same analysis/visualisation of activations as above sorted by tSNE. Here the data usually looks more symmetric across half neurons, for example: 
+![image](https://user-images.githubusercontent.com/53050061/209156200-381c531f-3edb-4885-95f4-f35cf97e7446.png)
+
+
 # Dataset responses
+This analysis is performed by adding `cfg.analyze_acts == 'dataset'` to the call of `analyze.py`.
+
+## Visualisation of encoder output
+
 This is a different line of analysis, where the network will be probed for responses to stimuli taken from a particular dataset. Currently these are only MNIST and CIFAR(10), since these are the ones that have corresponding .wad files. To run this analysis one should set: `--analyze_acts=dataset`, MNIST can be chosen by setting: `--analyze_ds_name=MNIST` (note: this parameter is set to `CIFAR` by default).  
 What this analysis does is it performs a forward pass of the whole dataset and then looks at activations using similar methods as described above. At this point only the actviation of the FC layer is implemented, but in principle the same analysis could easily be extended to different conv layers. Adapting it for the RNN would be difficult, since it requires a hidden state that would normally come from a previous time-step, and initialisation causes artefacts.  
 Since MNIST and CIFAR images are of different shape than the input to the agent during training, they are padded with an example background from the simulations:  
@@ -61,15 +75,36 @@ Giving the final stimulus:
 Running the script should give embeddings similar to the following:  
 ![tsne_ds_20220218_164603](https://user-images.githubusercontent.com/53050061/154998764-f8db5cae-78bf-4d9a-b19b-9a45da09b8ea.png)  
 
+## Classification (decoding) analysis
+
+To get a more quantitative assessment, I also implemented a classification analysis on this representation. This is equivalent as retraining the network and keeping all convolutional and FC layer fixed. I implemented this both as a 10-class classification, as well as binary (positive vs. negative). The accuracy is output to the terminal and also saved in a text file `analyze_class_score.txt`, a chance level is also output, for example:
+```
+multi classification scores:
+  -Train: 0.3198
+  -Test: 0.3096
+
+permuted multi classification scores:
+  -Train: 0.1181
+  -Test: 0.1033
+
+bin classification scores:
+  -Train: 0.7573
+  -Test: 0.7572
+
+permuted bin classification scores:
+  -Train: 0.5119
+  -Test: 0.5026
+```
+It would be interesting to look into this a bit further and more systematically, for now I can only say that (obviously) the accuracy increases during training of the RL agent and that in the 'distractors' task, the network where MNIST are distractors performs much worse than the one where apples are the distractors (which also makes sense). I think there is still a lot that can be done along those lines though.
 
 Additional notes on dataset responses:  
 1) Color-coding represents the stimulus class sorted by its contribution to the agent's health. Note that this is currently hard-coded for the two specific assignments that are specified in the accompanying .wad files.  
 2) Responses to dataset images in such a way might not be the best strategy for probing responses, especially for negative stimuli, since (judging by behaviour) the agents rarely walk up close to a negative stimulus, so such images would appear rarely in the agent's actual observations.  
-3) Due to the specifics of padding, the current analysis is only compatible for 128x72 simulations. The images are rendered at their true resolution (28x28 or 32x32 for MNIST and CIFAR respectively).
-4) I also tried classification on these activations, however I did not have time to test the code enough to add it to the repo. Multiclass classification or binary (1 vs 1 or + vs -) could be interesting.
 
   
-# Attribution analysis
+## Attribution analysis
+This is implemented both for the networks trained on classification ([class_encoder_analyze.ipynb](https://github.com/berenslab/retinal-rl/blob/main/class_encoder_analyze.ipynb)) and RL ([class_encoder_train.ipynb](https://github.com/berenslab/retinal-rl/blob/main/class_encoder_train.ipynb))
+
 
 # During behaviour
 --------- under construction -----------------

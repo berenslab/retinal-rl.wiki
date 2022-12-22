@@ -70,6 +70,7 @@ Note: Here the color scaling is independent on each frame.
 It also generates a `.gif` of attribution during episodes of experience, for example (also for neuron index 5 (walking backward)): 
 
 ![attribution_20221221_195429](https://user-images.githubusercontent.com/53050061/208993130-7a14c0b0-363b-4c16-9eef-e74a68bd6fd3.gif)
+
 Note: Here the color scaling is fixed to the max/min across the whole movie.
 
 We could construct such a `.gif` for each one of the actions, as well as for the value predicted by the critic.

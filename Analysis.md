@@ -63,7 +63,7 @@ Attribution during behaviour is implemented in the [`rl_encoder_analyze_sim.ipyn
 ![image](https://user-images.githubusercontent.com/53050061/209163393-8cf9add4-f154-4bf3-8cba-54c9fb5d9bf4.png)
 ![image](https://user-images.githubusercontent.com/53050061/209163463-c72bec85-490e-4a3a-b91f-baa1cbca1c14.png)
 ![image](https://user-images.githubusercontent.com/53050061/209163569-8908c697-89f2-4978-9120-dc1d8f9ca7b3.png)
-![image](https://user-images.githubusercontent.com/53050061/209165757-0c473c69-cda9-4ab3-bd41-83ac730dd628.png)
+![image](https://user-images.githubusercontent.com/53050061/209165969-0b6c8bda-8092-46a5-9be4-689b3807600f.png)
 
 Note: Here the color scaling is independent on each frame.
 

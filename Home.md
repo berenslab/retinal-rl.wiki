@@ -2,12 +2,12 @@
 
 This documentation contains practical information about installation, training and analysing agents. It also contains resources for designing custom ZDoom scenarios and importing image datasets into ZDoom.
 
-### Contents:
+## Contents:
 
-## [Home](https://github.com/berenslab/retinal-rl/wiki)  
+### [Home](https://github.com/berenslab/retinal-rl/wiki)  
 > [Welcome](https://github.com/berenslab/retinal-rl/wiki#welcome)  
   
-## [Installation](https://github.com/berenslab/retinal-rl/wiki/Installation)
+### [Installation](https://github.com/berenslab/retinal-rl/wiki/Installation)
 > [General installation](https://github.com/berenslab/retinal-rl/wiki/Installation#general-installation)  
 
 > [Docker (internal)](https://github.com/berenslab/retinal-rl/wiki/Installation#docker-internal)  
@@ -15,7 +15,7 @@ This documentation contains practical information about installation, training a
 >> [Building a container](https://github.com/berenslab/retinal-rl/wiki/Installation#building-a-container)  
 >> [Running TensorBoard](https://github.com/berenslab/retinal-rl/wiki/Installation#running-tensorboard)
 
-## [Creating ZDoom scenarios](https://github.com/berenslab/retinal-rl/wiki/Creating-ZDoom-scenarios)
+### [Creating ZDoom scenarios](https://github.com/berenslab/retinal-rl/wiki/Creating-ZDoom-scenarios)
 > [Introduction](https://github.com/berenslab/retinal-rl/wiki/Creating-ZDoom-scenarios#introduction) 
  
 > [SLADE 3](https://github.com/berenslab/retinal-rl/wiki/Creating-ZDoom-scenarios#slade-3)  
@@ -35,9 +35,9 @@ This documentation contains practical information about installation, training a
 
 > [Running in retinal-rl](https://github.com/berenslab/retinal-rl/wiki/Creating-ZDoom-scenarios#running-in-retinal-rl)  
 
-## [Training](https://github.com/berenslab/retinal-rl/wiki/Training)
+### [Training](https://github.com/berenslab/retinal-rl/wiki/Training)
 
-## [Analysis](https://github.com/berenslab/retinal-rl/wiki/Analysis)  
+### [Analysis](https://github.com/berenslab/retinal-rl/wiki/Analysis)  
 > [General notes](https://github.com/berenslab/retinal-rl/wiki/Analysis#general-notes) 
  
 > [RF mapping](https://github.com/berenslab/retinal-rl/wiki/Analysis#rf-mapping)   

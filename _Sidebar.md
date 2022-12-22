@@ -44,6 +44,7 @@
 
 ## [Training](https://github.com/berenslab/retinal-rl/wiki/Training)
 > [Training RL agents](https://github.com/berenslab/retinal-rl/wiki/Training#training-rl-agents)
+
 > [Training classification networks](https://github.com/berenslab/retinal-rl/wiki/Training#training-classification-networks)
 
 ## [Analysis](https://github.com/berenslab/retinal-rl/wiki/Analysis)  

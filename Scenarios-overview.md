@@ -6,6 +6,7 @@ In the apples task `r` refers to the number of red apples initially spawned, `b`
 `hr100` refers to the reward being defined as current health multiplied by 100. The numbers in the suffices are just internal references due to changing minor things or debugging. 
 
 The assignments to health values are as follows:
+
 NOTE: The exact health contributions might be different, due to some balancing across tasks. So to be sure check the `SCRIPTS` in the `.wad` file! (The ordering of the stimuli/categories is still the same though)
 
 Apple gathering:  

@@ -2,6 +2,12 @@
 ... TODO ...  
 See [README](https://github.com/berenslab/retinal-rl/blob/main/README.md) for now.
 
+# Singularity / Apptainer
+
+## Developing inside the (remote) singularity container with vscode
+One can combine ssh-ing and starting the container on some node:
+https://github.com/microsoft/vscode-remote-release/issues/3066#issuecomment-1019500216
+
 # Docker (internal)
 Most information relating to this can be found on the [Docker](https://cin-10.medizin.uni-tuebingen.de/berenswiki/index.php/Docker) section of the BerensWiki. There are however some specifics, so maybe read this tutorial in parallel with the BerensWiki.
 

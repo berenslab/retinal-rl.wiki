@@ -1,3 +1,5 @@
+> ⚠️ **ARCHIVED**: This wiki is not currently maintained. It does however still contains a lot of useful information about working with vizdoom.
+
 # Welcome
 
 This documentation contains practical information about installation, training and analysing agents. It also contains resources for designing custom ZDoom scenarios and importing image datasets into ZDoom.
